@@ -16,7 +16,15 @@
   "wheel": "py3-none-any; installed without Numba; fallback verified",
   "docker": "built locally and numpy/numba demos passed",
   "notebook": "10 code cells passed, including top-k/MMR over the full real corpus",
-  "github_actions": "configured, not yet run remotely",
+  "github_actions": {
+    "status": "passed",
+    "verified_date": "2026-11-30",
+    "tested_commit": "07cb03b1f3f9c0ae8ee78abace814a4968fdd17a",
+    "run_url": "https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46311462886",
+    "test_matrix": "Python 3.11, 3.12, 3.13 on Ubuntu and Windows: all passed",
+    "quality": "Ruff, mypy, MkDocs, wheel/sdist and clean wheel installation: passed",
+    "docker": "image build and NumPy/Numba demos: passed"
+  },
   "docker_hub": "not published",
   "testpypi": "not published",
   "real_corpus": {
@@ -26,7 +34,7 @@
     "report": "results/corpus-validation.json",
     "equivalence_sample_rows": 128
   },
-  "github_push": "not completed: no local GitHub authentication",
+  "github_push": "published to origin/main",
   "docker_image": "fastembedops:0.1.0",
   "docker_image_id": "sha256:117a0014521a787206efa42c0fccac3d7f3a8cf71a9c5f8b420a3c71e5752e30"
 }

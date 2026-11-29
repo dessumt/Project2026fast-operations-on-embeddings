@@ -10,7 +10,10 @@
 успешный slow-тест настоящей модели, сборка и запуск Docker, чистый wheel без
 Numba, Ruff/mypy/pre-commit и строгая сборка MkDocs. Сохранены измерения вплоть
 до **1M × 384**. Подробный статус: [results/validation.json](results/validation.json).
-Удалённые GitHub Actions и публикации проверяются после загрузки репозитория.
+Код опубликован в ветке `main`. Статус удалённых проверок:
+[GitHub Actions](https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/workflows/ci.yml).
+Готовые файлы для скачивания — в
+[релизе v0.1.0](https://github.com/dessumt/Project2026fast-operations-on-embeddings/releases/tag/v0.1.0).
 
 Также полностью рассчитаны **100 000 настоящих эмбеддингов AG News**:
 `intfloat/multilingual-e5-small`, 384 компоненты, float32. Проверены SHA256,
@@ -167,7 +170,7 @@ CLI выводит результаты в stdout, JSON-логи — в stderr. 
 
 В подготовленной локальной копии уже есть `data/ag_news-e5.npy` (153 600 128 байт),
 его метаданные и исходный `data/ag_news.jsonl`; повторный инференс не требуется.
-При переносе используйте отдельный архив `FastEmbedOps-corpus.zip`: распакуйте его
+При переносе скачайте `FastEmbedOps-corpus.zip` из релиза и распакуйте его
 в корень проекта, чтобы получить каталог `data/`. Файл не входит в исходный ZIP
 и не появится при обычном `git clone`.
 
@@ -257,6 +260,17 @@ Docker по умолчанию содержит Numba; компактный ва
 Workflow `publish.yml` публикует в Docker Hub и TestPyPI после настройки
 аккаунтов. [Подробные шаги публикации и план защиты на 10 минут](docs/defense.md).
 Наличие workflow само по себе не означает, что публикация уже состоялась.
+
+В GitHub Releases доступны исходный ZIP, корпус, wheel/sdist и готовый Docker-образ
+`fastembedops-0.1.0.tar`. Загрузить образ без повторной сборки:
+
+```bash
+docker load -i fastembedops-0.1.0.tar
+docker run --rm fastembedops:0.1.0 demo --backend numba
+```
+
+Размещение образа в GitHub Releases не заменяет требование курса о Docker Hub;
+публикация в Docker Hub и TestPyPI пока требует настройки аккаунтов.
 
 ## Ограничения
 
