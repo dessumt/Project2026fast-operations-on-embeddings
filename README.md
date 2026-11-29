@@ -14,6 +14,8 @@ Numba, Ruff/mypy/pre-commit и строгая сборка MkDocs. Сохран�
 [GitHub Actions](https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/workflows/ci.yml).
 Готовые файлы для скачивания — в
 [релизе v0.1.0](https://github.com/dessumt/Project2026fast-operations-on-embeddings/releases/tag/v0.1.0).
+Опубликованы и проверены [Docker Hub](https://hub.docker.com/r/dessumt/fastembedops)
+и [пакет TestPyPI 0.1.0](https://test.pypi.org/project/fastembedops-dessumt/0.1.0/).
 
 Также полностью рассчитаны **100 000 настоящих эмбеддингов AG News**:
 `intfloat/multilingual-e5-small`, 384 компоненты, float32. Проверены SHA256,
@@ -30,7 +32,13 @@ Numba, Ruff/mypy/pre-commit и строгая сборка MkDocs. Сохран�
 
 ## Быстро показать работающий проект
 
-Нужен [uv](https://docs.astral.sh/uv/getting-started/installation/). Python 3.13
+Готовый образ из Docker Hub, без клонирования и локальной сборки:
+
+```bash
+docker run --rm dessumt/fastembedops:0.1.0 demo --backend numba
+```
+
+Для запуска из исходников нужен [uv](https://docs.astral.sh/uv/getting-started/installation/). Python 3.13
 будет установлен uv автоматически при необходимости; поддерживаются 3.11–3.13.
 После клонирования и перехода в каталог репозитория:
 
@@ -257,9 +265,24 @@ Docker по умолчанию содержит Numba; компактный ва
 `docker build --build-arg INSTALL_NUMBA=false -t fastembedops:core .`.
 Процесс внутри контейнера работает без root.
 
-Workflow `publish.yml` публикует в Docker Hub и TestPyPI после настройки
-аккаунтов. [Подробные шаги публикации и план защиты на 10 минут](docs/defense.md).
-Наличие workflow само по себе не означает, что публикация уже состоялась.
+Версия 0.1.0 опубликована в Docker Hub и TestPyPI 30 ноября 2026 года.
+TestPyPI загружен через `publish.yml` с OIDC, Docker Hub — через Docker CLI;
+публичное скачивание манифеста и запуск образа проверены. Проверена также
+установка пакета из TestPyPI в отдельное окружение без исходников проекта.
+[Подробные шаги публикации и план защиты на 10 минут](docs/defense.md).
+
+Проверить опубликованную библиотеку через uv (зависимости берутся из обычного
+PyPI, сам пакет — из TestPyPI):
+
+```bash
+uv venv .venv-demo --python 3.13
+uv pip install --python .venv-demo "numpy>=2.1,<2.4" "httpx>=0.28,<1" "typer>=0.15,<1" "threadpoolctl>=3.5,<4"
+uv pip install --python .venv-demo --no-deps --index-url https://test.pypi.org/simple/ fastembedops-dessumt==0.1.0
+uv run --python .venv-demo --no-project python -c "from fastembedops.cli import app; app()" demo
+```
+
+Окружение `.venv-demo` создаётся отдельно от окружения разработки. Для Numba
+доустановите в него `numba>=0.61,<0.64` и добавьте `--backend numba` к демо.
 
 В GitHub Releases доступны исходный ZIP, корпус, wheel/sdist и готовый Docker-образ
 `fastembedops-0.1.0.tar`. Загрузить образ без повторной сборки:
@@ -269,8 +292,9 @@ docker load -i fastembedops-0.1.0.tar
 docker run --rm fastembedops:0.1.0 demo --backend numba
 ```
 
-Размещение образа в GitHub Releases не заменяет требование курса о Docker Hub;
-публикация в Docker Hub и TestPyPI пока требует настройки аккаунтов.
+Для следующих релизов TestPyPI доверенный издатель уже настроен. Для отправки
+новых образов именно из GitHub Actions нужны `DOCKERHUB_USERNAME` и
+`DOCKERHUB_TOKEN`; существующий образ уже доступен в Docker Hub.
 
 ## Ограничения
 

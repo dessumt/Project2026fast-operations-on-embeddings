@@ -3,7 +3,7 @@
 ## Подготовить до выступления
 
 1. Убедиться, что финальный код находится в `main`, а CI зелёный.
-2. Опубликовать Docker-образ в Docker Hub; заранее отправить ссылку и README.
+2. Заранее отправить ссылку на [опубликованный Docker-образ](https://hub.docker.com/r/dessumt/fastembedops) и README.
 3. Сохранить `.npy` настоящей модели заранее: скачивание 100K текстов и инференс
    не помещаются в короткую защиту. Иметь небольшой срез для быстрого показа.
 4. Выполнить `uv run pytest --cov --cov-report=html`, открыть `htmlcov/index.html`.
@@ -15,7 +15,7 @@
 | Время | Что показать в работающем приложении |
 |---|---|
 | 0:00–1:00 | README: задача, пять операций, схема архитектуры |
-| 1:00–2:00 | `docker run --rm USER/fastembedops:latest demo --backend numba` |
+| 1:00–2:00 | `docker run --rm dessumt/fastembedops:0.1.0 demo --backend numba` |
 | 2:00–3:30 | `.npy`: top-k, k-means и MMR через CLI или ноутбук |
 | 3:30–5:00 | Три ядра: Python-цикл, NumPy BLAS/argpartition, Numba prange |
 | 5:00–6:00 | pytest/Hypothesis, HTTP-моки и HTML-покрытие |
@@ -50,6 +50,13 @@ uv run --extra numba python bench/evaluate.py data/ag_news-e5.npy --rows 128
 
 ## Docker Hub
 
+Версия 0.1.0 уже опубликована: [dessumt/fastembedops](https://hub.docker.com/r/dessumt/fastembedops).
+Теги `0.1.0` и `latest` указывают на проверенный образ. Запуск для защиты:
+
+```bash
+docker run --rm dessumt/fastembedops:0.1.0 demo --backend numba
+```
+
 Если передан файл `fastembedops-0.1.0.tar`, образ можно загрузить без повторной сборки:
 
 ```bash
@@ -57,8 +64,8 @@ docker load -i fastembedops-0.1.0.tar
 docker run --rm fastembedops:0.1.0 demo --backend numba
 ```
 
-Это локальная передача образа; требование задания о Docker Hub выполняется
-отдельной публикацией ниже. Модель и большой корпус не включены в образ приложения.
+Модель и большой корпус не включены в образ приложения. Ниже — настройка
+автоматической публикации будущих версий, если она понадобится.
 
 В GitHub Settings → Secrets and variables → Actions задайте:
 
@@ -81,13 +88,18 @@ docker push YOUR_DOCKERHUB_USER/fastembedops:0.1.0
 
 ## TestPyPI
 
-Имя distribution: `fastembedops-dessumt`, импорт: `fastembedops`.
-На TestPyPI настройте Pending/Trusted Publisher: owner `dessumt`, repository
-`Project2026fast-operations-on-embeddings`, workflow `publish.yml`, environment
-`testpypi`. В GitHub создайте одноимённое environment. Затем запустите workflow
-с testpypi=true. Публикация использует OIDC, постоянный PyPI token не нужен.
+Пакет уже опубликован: [fastembedops-dessumt 0.1.0](https://test.pypi.org/project/fastembedops-dessumt/0.1.0/).
+[Публикация через GitHub Actions](https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46313847446)
+прошла успешно. Установка из TestPyPI, проверка зависимостей и демо в чистом
+окружении без Numba выполнены; пример установки есть в README.
 
-Версия 0.1.0 предназначена для первой публикации; повторная загрузка той же
+Имя distribution: `fastembedops-dessumt`, импорт: `fastembedops`.
+На TestPyPI уже настроен Trusted Publisher: owner `dessumt`, repository
+`Project2026fast-operations-on-embeddings`, workflow `publish.yml`, environment
+`testpypi`. Одноимённое GitHub environment создано. Для следующих версий запустите
+workflow с testpypi=true, docker=false. Публикация использует OIDC.
+
+Версия 0.1.0 уже загружена; повторная загрузка той же
 версии запрещена самим индексом. Для следующего релиза увеличьте version в
 pyproject и `__init__.py`, выполните `uv lock`.
 

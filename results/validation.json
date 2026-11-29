@@ -19,14 +19,49 @@
   "github_actions": {
     "status": "passed",
     "verified_date": "2026-11-30",
-    "tested_commit": "07cb03b1f3f9c0ae8ee78abace814a4968fdd17a",
-    "run_url": "https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46311462886",
+    "tested_commit": "7ca2b5d62f7e6757c034f1f882377c05f6d9c500",
+    "run_url": "https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46311921660",
     "test_matrix": "Python 3.11, 3.12, 3.13 on Ubuntu and Windows: all passed",
     "quality": "Ruff, mypy, MkDocs, wheel/sdist and clean wheel installation: passed",
     "docker": "image build and NumPy/Numba demos: passed"
   },
-  "docker_hub": "not published",
-  "testpypi": "not published",
+  "docker_hub": {
+    "status": "published and verified",
+    "url": "https://hub.docker.com/r/dessumt/fastembedops",
+    "image": "dessumt/fastembedops:0.1.0",
+    "tags": [
+      "0.1.0",
+      "latest"
+    ],
+    "public": true,
+    "digest": "sha256:117a0014521a787206efa42c0fccac3d7f3a8cf71a9c5f8b420a3c71e5752e30",
+    "remote_manifest_and_demo": "passed",
+    "verified_date": "2026-11-30"
+  },
+  "testpypi": {
+    "status": "published and verified",
+    "url": "https://test.pypi.org/project/fastembedops-dessumt/0.1.0/",
+    "version": "0.1.0",
+    "run_url": "https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46313847446",
+    "verified_date": "2026-11-30",
+    "install_from_testpypi": "passed in an isolated Python 3.13 environment",
+    "dependency_check": "passed",
+    "demo_without_numba": "passed; numpy fallback verified",
+    "files": [
+      {
+        "filename": "fastembedops_dessumt-0.1.0-py3-none-any.whl",
+        "size": 25142,
+        "sha256": "23d538dea8eda8ee613fd0bf1a29bd87a29975ab349a3a9793de3b888b58d7e5",
+        "url": "https://test-files.pythonhosted.org/packages/68/18/4526395d9f9619000951084b4c786804f98cd0d4fbe04e7110c211ca3d16/fastembedops_dessumt-0.1.0-py3-none-any.whl"
+      },
+      {
+        "filename": "fastembedops_dessumt-0.1.0.tar.gz",
+        "size": 659799,
+        "sha256": "3418f301f45c5e16dead79117e87136a05a1e8f5a904a778c919c0348448117c",
+        "url": "https://test-files.pythonhosted.org/packages/8e/3d/b420ec85afdc18983bb79d16b5576f3b6327754c33ce617a230ac8314720/fastembedops_dessumt-0.1.0.tar.gz"
+      }
+    ]
+  },
   "real_corpus": {
     "rows": 100000,
     "dimensions": 384,
@@ -36,5 +71,10 @@
   },
   "github_push": "published to origin/main",
   "docker_image": "fastembedops:0.1.0",
-  "docker_image_id": "sha256:117a0014521a787206efa42c0fccac3d7f3a8cf71a9c5f8b420a3c71e5752e30"
+  "docker_image_id": "sha256:117a0014521a787206efa42c0fccac3d7f3a8cf71a9c5f8b420a3c71e5752e30",
+  "benchmark_ci": {
+    "status": "passed",
+    "regression_threshold_percent": 50,
+    "run_url": "https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/runs/46311987036"
+  }
 }
