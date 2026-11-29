@@ -1,0 +1,1098 @@
+{
+  "machine_info": {
+    "node": "local-workstation",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "machine": "AMD64",
+    "python_compiler": "MSC v.1944 64 bit (AMD64)",
+    "python_implementation": "CPython",
+    "python_implementation_version": "3.13.18",
+    "python_version": "3.13.18",
+    "python_build": [
+      "main",
+      "Nov 24 2026 17:01:48"
+    ],
+    "release": "10",
+    "system": "Windows",
+    "cpu": {
+      "python_version": "3.13.18.final.0 (64 bit)",
+      "cpuinfo_version": [
+        10,
+        1,
+        1
+      ],
+      "cpuinfo_version_string": "10.1.1",
+      "arch": "X86_64",
+      "bits": 64,
+      "count": 8,
+      "arch_string_raw": "AMD64",
+      "vendor_id_raw": "GenuineIntel",
+      "brand_raw": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+      "hz_advertised_friendly": "2.5000 GHz",
+      "hz_actual_friendly": "2.4960 GHz",
+      "hz_advertised": [
+        2500000000,
+        0
+      ],
+      "hz_actual": [
+        2496000000,
+        0
+      ],
+      "flags": [
+        "3dnow",
+        "3dnowprefetch",
+        "abm",
+        "acpi",
+        "adx",
+        "aes",
+        "apic",
+        "avx",
+        "avx2",
+        "bmi1",
+        "bmi2",
+        "clflush",
+        "clflushopt",
+        "cmov",
+        "cx16",
+        "cx8",
+        "de",
+        "dtes64",
+        "dts",
+        "erms",
+        "est",
+        "f16c",
+        "fma",
+        "fpu",
+        "fxsr",
+        "ht",
+        "hypervisor",
+        "ia64",
+        "invpcid",
+        "lahf_lm",
+        "mca",
+        "mce",
+        "mmx",
+        "movbe",
+        "mpx",
+        "msr",
+        "mtrr",
+        "osxsave",
+        "pae",
+        "pat",
+        "pbe",
+        "pcid",
+        "pclmulqdq",
+        "pdcm",
+        "pge",
+        "pni",
+        "popcnt",
+        "pse",
+        "pse36",
+        "rdrnd",
+        "rdseed",
+        "sep",
+        "serial",
+        "smap",
+        "smep",
+        "ss",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "ssse3",
+        "tm",
+        "tm2",
+        "tsc",
+        "vme",
+        "xsave",
+        "xtpr"
+      ],
+      "l2_cache_size": 65536,
+      "l2_cache_line_size": 256,
+      "l2_cache_associativity": 6,
+      "stepping": 2,
+      "model": 165,
+      "family": 6
+    }
+  },
+  "commit_info": {
+    "id": "unknown",
+    "time": null,
+    "author_time": null,
+    "dirty": false,
+    "error": "CalledProcessError(128, \"fatal: detected dubious ownership in repository at 'C:/Users/Дарья/Documents/Codex/2026-11-29/github-pyproject-toml-conda-uv-poetry-2/outputs/Project2026fast-operations-on-embeddings'\\n'C:/Users/Дарья/Documents/Codex/2026-11-29/github-pyproject-toml-conda-uv-poetry-2/outputs/Project2026fast-operations-on-embeddings' is owned by:\\n\\t'S-1-5-21-742420965-846310403-1281857306-1001'\\nbut the current user is:\\n\\t'S-1-5-21-742420965-846310403-1281857306-1007'\\nTo add an exception for this directory, call:\\n\\n\\tgit config --global --add safe.directory 'C:/Users/Дарья/Documents/Codex/2026-11-29/github-pyproject-toml-conda-uv-poetry-2/outputs/Project2026fast-operations-on-embeddings'\\n\")",
+    "project": "Project2026fast-operations-on-embeddings",
+    "branch": "(unknown)"
+  },
+  "benchmarks": [
+    {
+      "group": "cosine",
+      "name": "test_operation[10000-384-float32-C-1-python-cosine-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-python-cosine-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "python",
+        "operation": "cosine",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-python-cosine-4096",
+      "extra_info": {
+        "backend": "python",
+        "operation": "cosine",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.7317231000051834,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.7204081999952905,
+        "max": 0.8133168999920599,
+        "mean": 0.778710359998513,
+        "stddev": 0.03756075181546064,
+        "rounds": 5,
+        "median": 0.7869064999977127,
+        "iqr": 0.054317224989063106,
+        "q1": 0.7544021000067005,
+        "q3": 0.8087193249957636,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.7204081999952905,
+        "hd15iqr": 0.8133168999920599,
+        "ops": 1.2841745164426854,
+        "total": 3.893551799992565,
+        "data": [
+          0.8071867999969982,
+          0.7204081999952905,
+          0.8133168999920599,
+          0.7869064999977127,
+          0.7657334000105038
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "topk",
+      "name": "test_operation[10000-384-float32-C-1-python-topk-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-python-topk-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "python",
+        "operation": "topk",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-python-topk-4096",
+      "extra_info": {
+        "backend": "python",
+        "operation": "topk",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.7367364999954589,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.7750180000148248,
+        "max": 0.8384923000121489,
+        "mean": 0.8003133399994112,
+        "stddev": 0.030577955934483408,
+        "rounds": 5,
+        "median": 0.7811949999886565,
+        "iqr": 0.053482575007365085,
+        "q1": 0.777520524992724,
+        "q3": 0.831003100000089,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.7750180000148248,
+        "hd15iqr": 0.8384923000121489,
+        "ops": 1.2495105979374723,
+        "total": 4.001566699997056,
+        "data": [
+          0.7811949999886565,
+          0.8285066999960691,
+          0.8384923000121489,
+          0.778354699985357,
+          0.7750180000148248
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "mmr",
+      "name": "test_operation[10000-384-float32-C-1-python-mmr-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-python-mmr-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "python",
+        "operation": "mmr",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-python-mmr-4096",
+      "extra_info": {
+        "backend": "python",
+        "operation": "mmr",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.8395248000160791,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.8759528000082355,
+        "max": 0.9477903000079095,
+        "mean": 0.922723220003536,
+        "stddev": 0.03031811176337548,
+        "rounds": 5,
+        "median": 0.9332554000138771,
+        "iqr": 0.04577207498368807,
+        "q1": 0.9013134500055457,
+        "q3": 0.9470855249892338,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.8759528000082355,
+        "hd15iqr": 0.9477903000079095,
+        "ops": 1.0837486023123684,
+        "total": 4.61361610001768,
+        "data": [
+          0.9332554000138771,
+          0.8759528000082355,
+          0.9097670000046492,
+          0.9468505999830086,
+          0.9477903000079095
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "aggregate",
+      "name": "test_operation[10000-384-float32-C-1-python-aggregate-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-python-aggregate-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "python",
+        "operation": "aggregate",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-python-aggregate-4096",
+      "extra_info": {
+        "backend": "python",
+        "operation": "aggregate",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 1.396698299999116,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 1.3045904000173323,
+        "max": 1.3664079000009224,
+        "mean": 1.3419076600053814,
+        "stddev": 0.02395646044149733,
+        "rounds": 5,
+        "median": 1.3437817000085488,
+        "iqr": 0.03186624999943888,
+        "q1": 1.328476025002601,
+        "q3": 1.36034227500204,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 1.3045904000173323,
+        "hd15iqr": 1.3664079000009224,
+        "ops": 0.7452077589273094,
+        "total": 6.709538300026907,
+        "data": [
+          1.3364378999976907,
+          1.3583204000024125,
+          1.3664079000009224,
+          1.3045904000173323,
+          1.3437817000085488
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "cosine",
+      "name": "test_operation[10000-384-float32-C-1-numpy-cosine-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numpy-cosine-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numpy",
+        "operation": "cosine",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numpy-cosine-4096",
+      "extra_info": {
+        "backend": "numpy",
+        "operation": "cosine",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.050602200004504994,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.03947280001011677,
+        "max": 0.04889880001428537,
+        "mean": 0.04365638000308536,
+        "stddev": 0.0039617565400885246,
+        "rounds": 5,
+        "median": 0.042660600011004135,
+        "iqr": 0.006704325016471557,
+        "q1": 0.040412924987322185,
+        "q3": 0.04711725000379374,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.03947280001011677,
+        "hd15iqr": 0.04889880001428537,
+        "ops": 22.906159418836978,
+        "total": 0.2182819000154268,
+        "data": [
+          0.042660600011004135,
+          0.03947280001011677,
+          0.04652340000029653,
+          0.04072629997972399,
+          0.04889880001428537
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "topk",
+      "name": "test_operation[10000-384-float32-C-1-numpy-topk-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numpy-topk-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numpy",
+        "operation": "topk",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numpy-topk-4096",
+      "extra_info": {
+        "backend": "numpy",
+        "operation": "topk",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.04514559998642653,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.02792230001068674,
+        "max": 0.04306600001291372,
+        "mean": 0.034122480009682474,
+        "stddev": 0.00643995349334368,
+        "rounds": 5,
+        "median": 0.03094620001502335,
+        "iqr": 0.010262099982355721,
+        "q1": 0.02949670001544291,
+        "q3": 0.03975879999779863,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.02792230001068674,
+        "hd15iqr": 0.04306600001291372,
+        "ops": 29.306193445383908,
+        "total": 0.17061240004841238,
+        "data": [
+          0.02792230001068674,
+          0.030021500017028302,
+          0.03865639999276027,
+          0.04306600001291372,
+          0.03094620001502335
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "mmr",
+      "name": "test_operation[10000-384-float32-C-1-numpy-mmr-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numpy-mmr-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numpy",
+        "operation": "mmr",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numpy-mmr-4096",
+      "extra_info": {
+        "backend": "numpy",
+        "operation": "mmr",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.0407785999996122,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.028637000010348856,
+        "max": 0.04382899997290224,
+        "mean": 0.03591737999813631,
+        "stddev": 0.006764507466158215,
+        "rounds": 5,
+        "median": 0.03580119999242015,
+        "iqr": 0.01249867499427637,
+        "q1": 0.02955380000639707,
+        "q3": 0.04205247500067344,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.028637000010348856,
+        "hd15iqr": 0.04382899997290224,
+        "ops": 27.841674422017647,
+        "total": 0.17958689999068156,
+        "data": [
+          0.041460300009930506,
+          0.03580119999242015,
+          0.04382899997290224,
+          0.028637000010348856,
+          0.029859400005079806
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "aggregate",
+      "name": "test_operation[10000-384-float32-C-1-numpy-aggregate-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numpy-aggregate-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numpy",
+        "operation": "aggregate",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numpy-aggregate-4096",
+      "extra_info": {
+        "backend": "numpy",
+        "operation": "aggregate",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.3110314999939874,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.2945835000136867,
+        "max": 0.32997200000681914,
+        "mean": 0.3107602600124665,
+        "stddev": 0.014938495227659457,
+        "rounds": 5,
+        "median": 0.3046940000203904,
+        "iqr": 0.024595774993940722,
+        "q1": 0.2999784750136314,
+        "q3": 0.3245742500075721,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.2945835000136867,
+        "hd15iqr": 0.32997200000681914,
+        "ops": 3.2179146714572964,
+        "total": 1.5538013000623323,
+        "data": [
+          0.32997200000681914,
+          0.3227750000078231,
+          0.2945835000136867,
+          0.3046940000203904,
+          0.30177680001361296
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "cosine",
+      "name": "test_operation[10000-384-float32-C-1-numba-cosine-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numba-cosine-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numba",
+        "operation": "cosine",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numba-cosine-4096",
+      "extra_info": {
+        "backend": "numba",
+        "operation": "cosine",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.3304290999949444,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "vcomp",
+            "filepath": "vcomp140.dll",
+            "version": null
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.03777039999840781,
+        "max": 0.05224169997381978,
+        "mean": 0.0447672399925068,
+        "stddev": 0.0053263619020687296,
+        "rounds": 5,
+        "median": 0.043879699980607256,
+        "iqr": 0.006577325002581347,
+        "q1": 0.04169199999887496,
+        "q3": 0.04826932500145631,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.03777039999840781,
+        "hd15iqr": 0.05224169997381978,
+        "ops": 22.337763064405607,
+        "total": 0.223836199962534,
+        "data": [
+          0.03777039999840781,
+          0.046945200010668486,
+          0.05224169997381978,
+          0.04299919999903068,
+          0.043879699980607256
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "topk",
+      "name": "test_operation[10000-384-float32-C-1-numba-topk-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numba-topk-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numba",
+        "operation": "topk",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numba-topk-4096",
+      "extra_info": {
+        "backend": "numba",
+        "operation": "topk",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.05652790001477115,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "vcomp",
+            "filepath": "vcomp140.dll",
+            "version": null
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.0318791999889072,
+        "max": 0.045142099988879636,
+        "mean": 0.039727399992989375,
+        "stddev": 0.0066053999202216095,
+        "rounds": 5,
+        "median": 0.04388650000328198,
+        "iqr": 0.011855525001010392,
+        "q1": 0.03284834999067243,
+        "q3": 0.044703874991682824,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.0318791999889072,
+        "hd15iqr": 0.045142099988879636,
+        "ops": 25.171544077298496,
+        "total": 0.19863699996494688,
+        "data": [
+          0.04388650000328198,
+          0.04455779999261722,
+          0.0318791999889072,
+          0.045142099988879636,
+          0.03317139999126084
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "mmr",
+      "name": "test_operation[10000-384-float32-C-1-numba-mmr-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numba-mmr-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numba",
+        "operation": "mmr",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numba-mmr-4096",
+      "extra_info": {
+        "backend": "numba",
+        "operation": "mmr",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.04670050001004711,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "vcomp",
+            "filepath": "vcomp140.dll",
+            "version": null
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.034996299975318834,
+        "max": 0.05080820000148378,
+        "mean": 0.0428375999967102,
+        "stddev": 0.0065481451946175625,
+        "rounds": 5,
+        "median": 0.04025809999438934,
+        "iqr": 0.010390825002104975,
+        "q1": 0.03857717500068247,
+        "q3": 0.04896800000278745,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 0.034996299975318834,
+        "hd15iqr": 0.05080820000148378,
+        "ops": 23.34397818917953,
+        "total": 0.21418799998355098,
+        "data": [
+          0.05080820000148378,
+          0.04025809999438934,
+          0.03977080000913702,
+          0.034996299975318834,
+          0.048354600003222004
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "aggregate",
+      "name": "test_operation[10000-384-float32-C-1-numba-aggregate-4096]",
+      "fullname": "bench/test_benchmarks.py::test_operation[10000-384-float32-C-1-numba-aggregate-4096]",
+      "params": {
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "backend_name": "numba",
+        "operation": "aggregate",
+        "block_size": 4096
+      },
+      "param": "10000-384-float32-C-1-numba-aggregate-4096",
+      "extra_info": {
+        "backend": "numba",
+        "operation": "aggregate",
+        "n": 10000,
+        "d": 384,
+        "dtype": "float32",
+        "order": "C",
+        "threads": 1,
+        "block_size": 4096,
+        "warmup_seconds": 0.08357330001308583,
+        "input_bytes": 15360000,
+        "blas": [
+          {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+            "version": "0.3.30",
+            "threading_layer": "pthreads",
+            "architecture": "Haswell"
+          },
+          {
+            "user_api": "openmp",
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "vcomp",
+            "filepath": "vcomp140.dll",
+            "version": null
+          }
+        ],
+        "kmeans_max_iter": 5,
+        "mmr_candidate_count": 128
+      },
+      "options": {
+        "disable_gc": false,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.028351200016913936,
+        "max": 0.05749560002004728,
+        "mean": 0.04698400000343099,
+        "stddev": 0.012803333841755178,
+        "rounds": 5,
+        "median": 0.053886599984252825,
+        "iqr": 0.02026080000359798,
+        "q1": 0.03629542500129901,
+        "q3": 0.05655622500489699,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.028351200016913936,
+        "hd15iqr": 0.05749560002004728,
+        "ops": 21.283841306124963,
+        "total": 0.23492000001715496,
+        "data": [
+          0.028351200016913936,
+          0.03894349999609403,
+          0.053886599984252825,
+          0.05624309999984689,
+          0.05749560002004728
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "datetime": "2026-11-29T14:49:11.453949+00:00",
+  "version": "5.3.1"
+}

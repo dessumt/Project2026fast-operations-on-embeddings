@@ -6,7 +6,8 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 ARG INSTALL_NUMBA=true
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
-RUN if [ "$INSTALL_NUMBA" = "true" ]; then \
+RUN --mount=type=cache,target=/root/.cache/uv \
+    if [ "$INSTALL_NUMBA" = "true" ]; then \
       uv sync --locked --no-dev --no-editable --extra numba; \
     else uv sync --locked --no-dev --no-editable; fi
 

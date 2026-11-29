@@ -1,0 +1,56 @@
+{
+  "python": "3.13.18",
+  "shape": [
+    4096,
+    384
+  ],
+  "clusters": 64,
+  "threads": 1,
+  "rounds": 7,
+  "timings": {
+    "numpy_blas": {
+      "median_seconds": 0.013662599987583235,
+      "samples_seconds": [
+        0.013422600022749975,
+        0.00824520000605844,
+        0.015809699980309233,
+        0.020458699989831075,
+        0.013662599987583235,
+        0.017548699979670346,
+        0.011198899999726564
+      ]
+    },
+    "numba_loops": {
+      "median_seconds": 0.11234209997928701,
+      "samples_seconds": [
+        0.11817090000840835,
+        0.11679870000807568,
+        0.11234209997928701,
+        0.11525390000315383,
+        0.09443329999339767,
+        0.09989169999607839,
+        0.09780870002578013
+      ]
+    }
+  },
+  "blas": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "libscipy_openblas64_-9e3e5a4229c1ca39f10dc82bba9e2b2b.dll",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "vcomp",
+      "filepath": "vcomp140.dll",
+      "version": null
+    }
+  ]
+}

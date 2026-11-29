@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "unit_tests": 171,
+  "unit_test_versions": [
+    "3.11.18",
+    "3.13.18"
+  ],
+  "coverage_percent": 98.29545454545455,
+  "coverage_includes_branches": true,
+  "numba_machine_code_excluded_from_trace_coverage": true,
+  "live_http_test": "passed with local TEI 1.10 multilingual-e5-small",
+  "ruff": "passed",
+  "mypy": "passed strict",
+  "pre_commit": "passed all hooks",
+  "mkdocs": "passed strict build",
+  "wheel": "py3-none-any; installed without Numba; fallback verified",
+  "docker": "built locally and numpy/numba demos passed",
+  "notebook": "10 code cells executed successfully",
+  "github_actions": "configured, not yet run remotely",
+  "docker_hub": "not published",
+  "testpypi": "not published"
+}

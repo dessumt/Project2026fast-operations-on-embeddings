@@ -1,0 +1,83 @@
+# Демонстрация на 10 минут и публикация
+
+## Подготовить до выступления
+
+1. Убедиться, что финальный код находится в `main`, а CI зелёный.
+2. Опубликовать Docker-образ в Docker Hub; заранее отправить ссылку и README.
+3. Сохранить `.npy` настоящей модели заранее: скачивание 100K текстов и инференс
+   не помещаются в короткую защиту. Иметь небольшой срез для быстрого показа.
+4. Выполнить `uv run pytest --cov --cov-report=html`, открыть `htmlcov/index.html`.
+5. Открыть README, `docs/measurements.md`, исходный JSON результатов и ноутбук.
+6. Проверить команду запуска образа на машине демонстрации без исходного кода.
+
+## Сценарий
+
+| Время | Что показать в работающем приложении |
+|---|---|
+| 0:00–1:00 | README: задача, пять операций, схема архитектуры |
+| 1:00–2:00 | `docker run --rm USER/fastembedops:latest demo --backend numba` |
+| 2:00–3:30 | `.npy`: top-k, k-means и MMR через CLI или ноутбук |
+| 3:30–5:00 | Три ядра: Python-цикл, NumPy BLAS/argpartition, Numba prange |
+| 5:00–6:00 | pytest/Hypothesis, HTTP-моки и HTML-покрытие |
+| 6:00–8:00 | Таблицы, графики, dtype, C/F, потоки, случаи проигрыша Numba |
+| 8:00–9:00 | uv.lock, CI, wheel без обязательной Numba, Docker |
+| 9:00–10:00 | Ограничения, выводы, ответы на вопросы |
+
+Не нужно запускать полный benchmark standard или инференс 100K во время защиты.
+Покажите короткий работающий запуск и воспроизводимые сохранённые результаты.
+
+## Что объяснить преподавателю
+
+- Почему общая логика k-means отделена от трёх численных ядер?
+- Почему Numba не всегда быстрее BLAS и зачем измерять прогрев?
+- Почему int8 в этом проекте уменьшает хранение, но не обязательно время?
+- Чем полный MMR отличается от MMR на пуле top-кандидатов?
+- Почему увеличение числа потоков может замедлить небольшую задачу?
+- Что измеряет покрытие, и почему машинный код Numba проверяется сравнением?
+- Почему `.npy`/memmap удобнее хранения 100K векторов в JSON?
+
+## Docker Hub
+
+В GitHub Settings → Secrets and variables → Actions задайте:
+
+- Variable `DOCKERHUB_USERNAME` — ваш логин Docker Hub.
+- Secret `DOCKERHUB_TOKEN` — access token с правом записи в ваш репозиторий.
+
+На Docker Hub создайте публичный репозиторий `fastembedops`. Затем GitHub Actions →
+`Publish Docker Hub and TestPyPI` → Run workflow на `main`, docker=true.
+Workflow сначала проверяет код, собирает и запускает образ, затем отправляет
+те же байты под тегами `latest` и полным SHA коммита.
+
+Ручной вариант:
+
+```bash
+docker build -t YOUR_DOCKERHUB_USER/fastembedops:0.1.0 .
+docker run --rm YOUR_DOCKERHUB_USER/fastembedops:0.1.0 demo --backend numba
+docker login
+docker push YOUR_DOCKERHUB_USER/fastembedops:0.1.0
+```
+
+## TestPyPI
+
+Имя distribution: `fastembedops-dessumt`, импорт: `fastembedops`.
+На TestPyPI настройте Pending/Trusted Publisher: owner `dessumt`, repository
+`Project2026fast-operations-on-embeddings`, workflow `publish.yml`, environment
+`testpypi`. В GitHub создайте одноимённое environment. Затем запустите workflow
+с testpypi=true. Публикация использует OIDC, постоянный PyPI token не нужен.
+
+Версия 0.1.0 предназначена для первой публикации; повторная загрузка той же
+версии запрещена самим индексом. Для следующего релиза увеличьте version в
+pyproject и `__init__.py`, выполните `uv lock`.
+
+Сборка и проверка локально:
+
+```bash
+uv build
+uv run twine check dist/*
+```
+
+Не пишите, что пакет или образ опубликован, пока соответствующий workflow
+не прошёл успешно и ссылка действительно не открывается.
+
+Срок из задания: **6 декабря 2026, 23:59**. Если часовой пояс в курсе отдельно
+не оговорён, уточните его у преподавателя; лучше завершить публикацию заранее.

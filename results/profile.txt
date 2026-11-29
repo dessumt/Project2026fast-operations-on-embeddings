@@ -1,0 +1,60 @@
+{
+  "slice_shares_memory": true,
+  "advanced_index_shares_memory": false,
+  "fortran_conversion_shares_memory": false,
+  "same_dtype_astype_copy_false_shares_memory": true,
+  "float16_to_float32_shares_memory": false
+}
+
+Timer unit: 1e-07 s
+
+Total time: 0.0078787 s
+File: <PROJECT>\src\fastembedops\_numpy.py
+Function: cosine at line 8
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+     8                                           def cosine(x: Array, query: Array) -> Array:
+     9         3        227.0     75.7      0.3      a, q = working(x), working(query)
+    10                                               # Accumulate norms in float64 so subnormal float32 inputs remain meaningful.
+    11         3      61061.0  20353.7     77.5      norms = np.sqrt(np.einsum("ij,ij->i", a, a, dtype=np.float64))
+    12         3       1293.0    431.0      1.6      qnorm = np.linalg.norm(q.astype(np.float64, copy=False))
+    13         3       1245.0    415.0      1.6      if (0 < qnorm < 1e-15) or np.any((norms > 0) & (norms < 1e-15)):
+    14                                                   a, q = a.astype(np.float64), q.astype(np.float64)
+    15         3        168.0     56.0      0.2      norms *= qnorm
+    16         3        135.0     45.0      0.2      out = np.zeros(len(a), dtype=a.dtype)
+    17         3      12391.0   4130.3     15.7      np.matmul(a, q, out=out)
+    18         3       1012.0    337.3      1.3      np.divide(out, norms, out=out, where=norms != 0)
+    19         3        248.0     82.7      0.3      out[norms == 0] = 0
+    20         3        997.0    332.3      1.3      np.clip(out, -1, 1, out=out)
+    21         3         10.0      3.3      0.0      return out
+
+Total time: 0.0661505 s
+File: <PROJECT>\src\fastembedops\_numpy.py
+Function: assign at line 37
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    37                                           def assign(x: Array, centers: Array) -> tuple[Array, Array]:
+    38                                               # B x K temporary, never N x K x D.
+    39        12     281073.0  23422.8     42.5      a = working(x).astype(np.float64, copy=False)
+    40        12        469.0     39.1      0.1      c = np.asarray(centers, dtype=np.float64)
+    41        12     206728.0  17227.3     31.3      distances = a @ c.T
+    42        12       3518.0    293.2      0.5      distances *= -2
+    43        12     139464.0  11622.0     21.1      distances += np.einsum("ij,ij->i", a, a)[:, None]
+    44        12       7815.0    651.2      1.2      distances += np.einsum("ij,ij->i", c, c)[None, :]
+    45        12       3081.0    256.8      0.5      np.maximum(distances, 0, out=distances)
+    46        12      15399.0   1283.2      2.3      labels = np.argmin(distances, axis=1)
+    47        12       3958.0    329.8      0.6      return labels, distances[np.arange(len(x)), labels]
+
+Total time: 0.909164 s
+File: <PROJECT>\src\fastembedops\_numpy.py
+Function: group at line 50
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    50                                           def group(x: Array, labels: Array, groups: int) -> tuple[Array, Array]:
+    51         9        743.0     82.6      0.0      sums = np.zeros((groups, x.shape[1]), dtype=np.float64)
+    52         9    9088795.0 1.01e+06    100.0      np.add.at(sums, labels, x)
+    53         9       2107.0    234.1      0.0      return sums, np.bincount(labels, minlength=groups)
+

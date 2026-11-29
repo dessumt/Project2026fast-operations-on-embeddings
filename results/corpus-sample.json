@@ -1,0 +1,29 @@
+{
+  "source": "ag_news-sample.npy",
+  "sample_shape": [
+    128,
+    384
+  ],
+  "results": [
+    {
+      "backend": "numpy",
+      "cosine_max_abs_error": 1.230165193044641e-07,
+      "topk_same_order": true,
+      "topk_scores_max_abs_error": 5.960464466436832e-08,
+      "kmeans_same_labels": true,
+      "kmeans_inertia_abs_error": 9.237055564881302e-14,
+      "mmr_same_order": true,
+      "group_means_max_abs_error": 0.0
+    },
+    {
+      "backend": "numba",
+      "cosine_max_abs_error": 2.7755575615628914e-15,
+      "topk_same_order": true,
+      "topk_scores_max_abs_error": 1.9984014443252818e-15,
+      "kmeans_same_labels": true,
+      "kmeans_inertia_abs_error": 0.0,
+      "mmr_same_order": true,
+      "group_means_max_abs_error": 0.0
+    }
+  ]
+}

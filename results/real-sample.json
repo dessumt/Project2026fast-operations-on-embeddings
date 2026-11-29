@@ -1,0 +1,29 @@
+{
+  "source": "example.npy",
+  "sample_shape": [
+    12,
+    384
+  ],
+  "results": [
+    {
+      "backend": "numpy",
+      "cosine_max_abs_error": 6.647824624117504e-08,
+      "topk_same_order": true,
+      "topk_scores_max_abs_error": 6.647824624117504e-08,
+      "kmeans_same_labels": true,
+      "kmeans_inertia_abs_error": 3.9968028886505635e-15,
+      "mmr_same_order": true,
+      "group_means_max_abs_error": 0.0
+    },
+    {
+      "backend": "numba",
+      "cosine_max_abs_error": 1.7763568394002505e-15,
+      "topk_same_order": true,
+      "topk_scores_max_abs_error": 1.7763568394002505e-15,
+      "kmeans_same_labels": true,
+      "kmeans_inertia_abs_error": 2.220446049250313e-16,
+      "mmr_same_order": true,
+      "group_means_max_abs_error": 0.0
+    }
+  ]
+}
