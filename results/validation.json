@@ -15,8 +15,18 @@
   "mkdocs": "passed strict build",
   "wheel": "py3-none-any; installed without Numba; fallback verified",
   "docker": "built locally and numpy/numba demos passed",
-  "notebook": "10 code cells executed successfully",
+  "notebook": "10 code cells passed, including top-k/MMR over the full real corpus",
   "github_actions": "configured, not yet run remotely",
   "docker_hub": "not published",
-  "testpypi": "not published"
+  "testpypi": "not published",
+  "real_corpus": {
+    "rows": 100000,
+    "dimensions": 384,
+    "status": "completed; full-file integrity and operations verified",
+    "report": "results/corpus-validation.json",
+    "equivalence_sample_rows": 128
+  },
+  "github_push": "not completed: no local GitHub authentication",
+  "docker_image": "fastembedops:0.1.0",
+  "docker_image_id": "sha256:117a0014521a787206efa42c0fccac3d7f3a8cf71a9c5f8b420a3c71e5752e30"
 }

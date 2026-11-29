@@ -16,7 +16,7 @@ services:
   model:
     profiles: ["model"]
     image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.10}
-    command: ["--model-id", "${TEI_MODEL_ID:-intfloat/multilingual-e5-small}", "--auto-truncate"]
+    command: ["--model-id", "${TEI_MODEL_ID:-intfloat/multilingual-e5-small}", "--auto-truncate", "--json-output"]
     ports:
       - "127.0.0.1:8080:80"
     volumes:

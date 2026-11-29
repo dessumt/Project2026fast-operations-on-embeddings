@@ -6,6 +6,17 @@
 Модели не обучаются. Получение эмбеддингов отделено от вычислений и выполняется
 только через OpenAI-совместимый HTTP API.
 
+Проверено локально: **171 тест**, покрытие с ветвлениями **98,3%**, отдельный
+успешный slow-тест настоящей модели, сборка и запуск Docker, чистый wheel без
+Numba, Ruff/mypy/pre-commit и строгая сборка MkDocs. Сохранены измерения вплоть
+до **1M × 384**. Подробный статус: [results/validation.json](results/validation.json).
+Удалённые GitHub Actions и публикации проверяются после загрузки репозитория.
+
+Также полностью рассчитаны **100 000 настоящих эмбеддингов AG News**:
+`intfloat/multilingual-e5-small`, 384 компоненты, float32. Проверены SHA256,
+все строки и операции на полном корпусе. [Отчёт](results/corpus-validation.json)
+и [сравнение бэкендов на 128 строках](results/corpus-evaluation.json) сохранены в Git.
+
 | Операция | Python — эталон | NumPy | Numba |
 |---|---|---|---|
 | Косинусное сходство | Скалярные циклы, `math.fsum` | Блочный BLAS matvec, `einsum`, `out=` | `njit(parallel=True)`, `prange` по строкам |
@@ -146,12 +157,19 @@ CLI выводит результаты в stdout, JSON-логи — в stderr. 
    uv run --extra data embedops fetch-data data/ag_news.jsonl --limit 100000
    uv run --env-file .env embedops embed data/ag_news.jsonl data/ag_news-e5.npy --limit 100000
    uv run --extra numba python bench/evaluate.py data/ag_news-e5.npy --rows 128
+   uv run --extra numba python bench/validate_corpus.py data/ag_news-e5.npy data/ag_news.jsonl --backend numba
    ```
 
 `.npy` хранится на диске, повторно обращаться к модели для бенчмарков не нужно.
 Соседний JSON фиксирует модель, префикс, размерность, число строк и SHA256 текстов.
 Перезапись существующего результата запрещена. Датасет загружается отдельно,
 его тексты и крупные массивы не включаются в Git.
+
+В подготовленной локальной копии уже есть `data/ag_news-e5.npy` (153 600 128 байт),
+его метаданные и исходный `data/ag_news.jsonl`; повторный инференс не требуется.
+При переносе используйте отдельный архив `FastEmbedOps-corpus.zip`: распакуйте его
+в корень проекта, чтобы получить каталог `data/`. Файл не входит в исходный ZIP
+и не появится при обычном `git clone`.
 
 У [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
 размерность 384. Карта модели предписывает префиксы `query: ` / `passage: `;
@@ -219,6 +237,8 @@ uv run --extra notebook --extra numba jupyter lab notebooks/demo.ipynb
 Ноутбук импортирует библиотеку, показывает пять операций, загрузку `.npy` и
 графики результатов. Основная логика остаётся в `src/`, поэтому те же функции
 проверяются pytest и доступны через CLI и Docker.
+Если полный корпус подготовлен, последняя вычислительная ячейка выполняет поиск
+по всем 100K строкам и показывает тексты новостей для top-k и MMR.
 
 ## Упаковка и публикация
 

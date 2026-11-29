@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "rows": 100000,
+  "dimensions": 384,
+  "dtype": "float32",
+  "backend": "numba",
+  "all_finite": true,
+  "nonzero_vectors": true,
+  "norm_range": [
+    0.9999999606129351,
+    1.000000048582183
+  ],
+  "source_sha256_verified": true,
+  "array_sha256": "29d9ace4c433e9996486674f6540c505457cb057b759396feccd829650db89fe",
+  "file_bytes": 153600128,
+  "model": "intfloat/multilingual-e5-small",
+  "prefix": "query: ",
+  "full_corpus_topk": {
+    "query_row": 0,
+    "indices": [
+      0,
+      9,
+      89759,
+      94966,
+      89768
+    ],
+    "scores": [
+      1.0,
+      0.9895629779814067,
+      0.8973253988985558,
+      0.8912825073100932,
+      0.8863347279111308
+    ]
+  },
+  "full_corpus_mmr": {
+    "weight": 0.3,
+    "candidate_count": 128,
+    "indices": [
+      0,
+      1090,
+      26986,
+      40679,
+      96439
+    ]
+  },
+  "full_corpus_kmeans": {
+    "clusters": 8,
+    "iterations": 5,
+    "inertia": 19837.72518589787,
+    "group_counts": [
+      10445,
+      23278,
+      14115,
+      10058,
+      9543,
+      13117,
+      6809,
+      12635
+    ]
+  }
+}

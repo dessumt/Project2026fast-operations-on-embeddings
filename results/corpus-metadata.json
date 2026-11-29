@@ -1,0 +1,10 @@
+{
+  "rows": 100000,
+  "dimensions": 384,
+  "dtype": "float32",
+  "model": "intfloat/multilingual-e5-small",
+  "prefix": "query: ",
+  "text_sha256": "dac36a44e573b693d6f330ae6a2ecf142e97f5fd814675956dc5f32d4000f25e",
+  "source": "ag_news.jsonl",
+  "kind": "http_model_embeddings"
+}
