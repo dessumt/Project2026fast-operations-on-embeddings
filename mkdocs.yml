@@ -1,0 +1,28 @@
+site_name: FastEmbedOps
+site_description: Библиотека быстрых операций над эмбеддингами
+repo_url: https://github.com/dessumt/Project2026fast-operations-on-embeddings
+theme:
+  name: mkdocs
+nav:
+  - Обзор: index.md
+  - Архитектура: architecture.md
+  - API: api.md
+  - Методика: benchmarks.md
+  - Измерения: measurements.md
+  - Анализ: analysis.md
+  - Защита и публикация: defense.md
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            docstring_style: google
+markdown_extensions:
+  - fenced_code
+  - tables
+  - toc:
+      permalink: true

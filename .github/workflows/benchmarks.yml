@@ -1,0 +1,47 @@
+name: Benchmark regression
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMBA_NUM_THREADS: "2"
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.10"
+          python-version: "3.12"
+      - run: uv sync --locked --python 3.12
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          path: baseline
+          persist-credentials: false
+      - name: Benchmark baseline on the same runner
+        if: hashFiles('baseline/bench/run_suite.py') != ''
+        working-directory: baseline
+        run: |
+          uv sync --locked --python 3.12
+          uv run --no-sync python bench/run_suite.py --profile ci --output ../results/baseline.json
+      - name: Benchmark current checkout
+        run: uv run --no-sync python bench/run_suite.py --profile ci --output results/current.json
+      - name: Fail on median regression over 50 percent
+        if: hashFiles('results/baseline.json') != ''
+        run: uv run --no-sync python bench/check_regression.py results/baseline.json results/current.json --threshold 0.50
+      - name: Explain bootstrap
+        if: hashFiles('results/baseline.json') == ''
+        run: echo "First benchmark run; baseline is absent. The gate applies from the next PR." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-comparison
+          path: results/*.json

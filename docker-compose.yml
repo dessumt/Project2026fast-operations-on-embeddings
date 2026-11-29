@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    image: fastembedops:local
+    command: ["demo"]
+    environment:
+      EMBEDOPS_BACKEND: ${EMBEDOPS_BACKEND:-numpy}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://model:80/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_BATCH_SIZE: ${EMBEDDING_BATCH_SIZE:-32}
+      EMBEDDING_TIMEOUT: ${EMBEDDING_TIMEOUT:-120}
+      EMBEDDING_PREFIX: ${EMBEDDING_PREFIX:-}
+    volumes:
+      - ./data:/data
+  model:
+    profiles: ["model"]
+    image: ${TEI_IMAGE:-ghcr.io/huggingface/text-embeddings-inference:cpu-1.10}
+    command: ["--model-id", "${TEI_MODEL_ID:-intfloat/multilingual-e5-small}", "--auto-truncate"]
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - model-cache:/data
+volumes:
+  model-cache:
