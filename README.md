@@ -125,8 +125,8 @@ groups = ops.aggregate(X, clusters.labels)
 
 ```python
 ops = get_backend("python")  # Эталонная реализация
-ops = get_backend("numpy")   # Векторизованные вычисления
-ops = get_backend("numba")   # JIT-компиляция и параллельные вычисления
+ops = get_backend("numpy")  # Векторизованные вычисления
+ops = get_backend("numba")  # JIT-компиляция и параллельные вычисления
 ```
 
 Единый интерфейс позволяет сравнивать производительность трёх реализаций
