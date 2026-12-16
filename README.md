@@ -13,7 +13,7 @@ FastEmbedOps — библиотека на Python для поиска похож
 Корректность проверяется сравнением с эталонной реализацией на Python.
 
 [Docker Hub](https://hub.docker.com/r/dessumt/fastembedops) ·
-[TestPyPI](https://test.pypi.org/project/fastembedops-dessumt/0.1.0/) ·
+[TestPyPI](https://test.pypi.org/project/fastembedops-dessumt/) ·
 [Релиз и готовые данные](https://github.com/dessumt/Project2026fast-operations-on-embeddings/releases/tag/v0.1.0) ·
 [GitHub Actions](https://github.com/dessumt/Project2026fast-operations-on-embeddings/actions/workflows/ci.yml)
 
@@ -132,6 +132,7 @@ ops = get_backend("numba")  # JIT-компиляция и параллельны
 Единый интерфейс позволяет сравнивать производительность трёх реализаций
 на одинаковых входных данных и выбирать наиболее подходящий способ
 вычислений для конкретной задачи.
+
 ## Быстрый запуск
 
 Для демонстрации возможностей библиотеки предусмотрена команда `demo`,
@@ -212,7 +213,6 @@ uv автоматически подготовит виртуальное окр
 | `group_counts` | Количество объектов в каждой исходной группе |
 | `group_means_shape` | Размерность матрицы средних векторов |
 
-
 ## Архитектура
 
 Архитектура FastEmbedOps основана на разделении подготовки эмбеддингов,
@@ -220,16 +220,20 @@ uv автоматически подготовит виртуальное окр
 
 Работа приложения с текстовыми данными состоит из двух этапов.
 
-1. **Подготовка данных.** Скачанные, проверенные и разделенные на пакеты тексты отправляются нашим EmbeddingClient серверу готовой модели
-   через HTTP API, совместимый с OpenAI. Полученные после ответа на запрос эмбеддинги
-   сохраняются в файл `.npy`. Дополнительно формируется JSON-файл
-   с информацией о модели, размерности, количестве векторов
-   и контрольной сумме исходных текстов.
+1. **Подготовка данных.** Функция `prepare_embeddings()` читает тексты из JSONL
+   и передаёт их пакетами в `EmbeddingClient`. Клиент отправляет запросы серверу
+   модели через HTTP API, совместимый с OpenAI, и проверяет ответы. Векторы
+   сохраняются в `.npy`. В отдельный JSON-файл записываются название модели,
+   размерность, количество векторов и контрольная сумма исходных текстов.
 
-2. **Численные операции.** 3 способа пользоваться библиотекой + выбор вычислительной реализации с созданием объекта Engine, получающим сохранённые векторы
-   и выполняющим вычисления выбранным бэкендом.
+2. **Численные операции.** Через CLI, Python API или Jupyter Notebook пользователь
+   выбирает операцию и бэкенд. Функция `get_backend()` создаёт объект `Engine`,
+   который проверяет входные данные и передаёт вычисления выбранному бэкенду.
+   На этом этапе повторные обращения к модели не требуются.
 
 ### Схема архитектуры
+
+[Открыть диаграмму на GitHub](https://github.com/dessumt/Project2026fast-operations-on-embeddings#схема-архитектуры)
 
 ```mermaid
 flowchart TD
@@ -293,7 +297,7 @@ flowchart TD
 позволяет менять модель и способ её развёртывания
 без изменения исходного кода библиотеки.
 
-Подробнее — [архитектура и технические решения](docs/architecture.md).
+Подробнее — [архитектура и технические решения](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/architecture.md).
 
 ## Три бэкенда
 
@@ -402,10 +406,10 @@ Text Embeddings Inference (TEI). Взаимодействие с моделью
 На первых 128 настоящих эмбеддингах AG News совпали порядок top-k и MMR,
 метки k-means и средние групп. Максимальная абсолютная разница косинусного сходства
 с Python составила `1,23 × 10⁻⁷` для NumPy и `2,78 × 10⁻¹⁵` для Numba.
-[Результаты сравнения](results/corpus-evaluation.json).
+[Результаты сравнения](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/corpus-evaluation.json).
 
 На полном корпусе из 100 000 строк отдельно проверены целостность данных и
-выполнение операций с Numba. [Отчёт по корпусу](results/corpus-validation.json).
+выполнение операций с Numba. [Отчёт по корпусу](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/corpus-validation.json).
 
 Эти проверки оценивают правильность численных реализаций.
 
@@ -493,7 +497,7 @@ Text Embeddings Inference (TEI). Взаимодействие с моделью
 на Windows, поэтому аппаратные счётчики кэша не измерялись.
 
 Подробное описание экспериментов и команды для их воспроизведения
-приведены в [методике проведения бенчмарков](docs/benchmarks.md).
+приведены в [методике проведения бенчмарков](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/benchmarks.md).
 
 ## Результаты бенчмарков
 
@@ -542,7 +546,7 @@ Text Embeddings Inference (TEI). Взаимодействие с моделью
 | MMR | 43,446 | 1,324 | **0,553** |
 | Агрегация по группам | 25,090 | 5,421 | **0,547** |
 
-![Сравнение производительности трёх бэкендов](docs/quick.png)
+![Сравнение производительности трёх бэкендов](https://raw.githubusercontent.com/dessumt/Project2026fast-operations-on-embeddings/main/docs/quick.png)
 
 **Анализ результатов**
 
@@ -571,7 +575,7 @@ Numba оказалась наиболее эффективной при выпо
 последовательность вычислений без постоянного обращения
 к интерпретатору Python и сокращать количество промежуточных массивов.
 
-[Исходные результаты Quick](results/quick.json)
+[Исходные результаты Quick](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/quick.json)
 
 ### 2. Сравнение на матрице 10 000 × 384 — Standard
 
@@ -591,7 +595,7 @@ multilingual-e5-small.
 | MMR | 933,255 | **35,801** | 40,258 |
 | Агрегация по группам | 1343,782 | 304,694 | **53,887** |
 
-![Сравнение на матрице 10000 × 384](docs/standard.png)
+![Сравнение на матрице 10000 × 384](https://raw.githubusercontent.com/dessumt/Project2026fast-operations-on-embeddings/main/docs/standard.png)
 
 **Анализ результатов**
 
@@ -614,7 +618,7 @@ NumPy показал наименьшее медианное время выпо
 K-means в данной серии не измерялся из-за высокой
 продолжительности выполнения эталонной реализации Python.
 
-[Исходные результаты Standard](results/standard.json)
+[Исходные результаты Standard](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/standard.json)
 
 ### 3. Масштабирование до миллиона векторов — Scale
 
@@ -632,7 +636,7 @@ K-means в данной серии не измерялся из-за высок�
 | 100 000 | **371,076** | 417,775 | 442,419 | **429,396** |
 | 1 000 000 | 3994,638 | **3817,220** | 3992,612 | **3448,705** |
 
-![Влияние количества векторов на производительность](docs/scale.png)
+![Влияние количества векторов на производительность](https://raw.githubusercontent.com/dessumt/Project2026fast-operations-on-embeddings/main/docs/scale.png)
 
 **Анализ результатов**
 
@@ -656,7 +660,7 @@ K-means в данной серии не измерялся из-за высок�
 что в отдельных случаях top-k показал меньшее время,
 хотя включает дополнительный этап отбора результатов.
 
-[Исходные результаты Scale](results/scale.json)
+[Исходные результаты Scale](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/scale.json)
 
 ### 4. Влияние типа данных, порядка памяти и потоков — Layout
 
@@ -668,7 +672,7 @@ K-means в данной серии не измерялся из-за высок�
 
 Всего исследовано 24 комбинации параметров.
 
-![Влияние типа данных, порядка памяти и потоков](docs/layout.png)
+![Влияние типа данных, порядка памяти и потоков](https://raw.githubusercontent.com/dessumt/Project2026fast-operations-on-embeddings/main/docs/layout.png)
 
 #### Влияние количества потоков и порядка хранения
 
@@ -715,7 +719,7 @@ C-order предполагает последовательное хранени
 типов и показывают, что уменьшение размера элемента
 не гарантирует пропорционального ускорения вычислений.
 
-[Исходные результаты Layout](results/layout.json)
+[Исходные результаты Layout](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/layout.json)
 
 ### 5. Влияние размера блока — Blocks
 
@@ -731,7 +735,7 @@ C-order предполагает последовательное хранени
 | 4096 | 3 | 27,942 | 85,804 |
 | 16384 | 1 | 27,819 | 66,587 |
 
-![Влияние размера блока на время вычислений](docs/blocks.png)
+![Влияние размера блока на время вычислений](https://raw.githubusercontent.com/dessumt/Project2026fast-operations-on-embeddings/main/docs/blocks.png)
 
 **Анализ результатов**
 
@@ -751,7 +755,7 @@ C-order предполагает последовательное хранени
 Оптимальный размер блока зависит от конкретной операции,
 размерности данных и характеристик оборудования.
 
-[Исходные результаты Blocks](results/blocks.json)
+[Исходные результаты Blocks](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/blocks.json)
 
 ### 6. Когда Numba проигрывает BLAS
 
@@ -795,7 +799,7 @@ C-order предполагает последовательное хранени
 зависят от количества итераций, способа группировки векторов
 и пересчёта центров.
 
-[Результаты сравнения BLAS и Numba](results/blas-case.json)
+[Результаты сравнения BLAS и Numba](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/blas-case.json)
 
 ### 7. Когда оптимизация не нужна
 
@@ -863,10 +867,10 @@ C-order предполагает последовательное хранени
 
 ### Дополнительные материалы
 
-- [Методика проведения бенчмарков](docs/benchmarks.md)
-- [Полные таблицы и графики](docs/measurements.md)
-- [Подробный анализ производительности](docs/analysis.md)
-- [Исходные результаты экспериментов](results/)
+- [Методика проведения бенчмарков](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/benchmarks.md)
+- [Полные таблицы и графики](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/measurements.md)
+- [Подробный анализ производительности](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/analysis.md)
+- [Исходные результаты экспериментов](https://github.com/dessumt/Project2026fast-operations-on-embeddings/tree/main/results)
 
 ## Установка и использование
 
@@ -881,20 +885,27 @@ C-order предполагает последовательное хранени
 
 ### Клонирование репозитория
 
-Выполните следующие команды в терминале.
+```bash
 git clone https://github.com/dessumt/Project2026fast-operations-on-embeddings.git
 cd Project2026fast-operations-on-embeddings
+```
+
 ### Установка зависимостей
 
-Для использования всех трёх вычислительных бэкендов:
+Для работы со всеми тремя бэкендами установите дополнительную зависимость Numba.
+
+```bash
 uv sync --locked --extra numba
-Для базовой установки с поддержкой Python и NumPy:
+```
+
+Если достаточно Python и NumPy, выполните базовую установку.
+
+```bash
 uv sync --locked
+```
+
 Менеджер uv автоматически создаст виртуальное окружение `.venv`
 и установит необходимые зависимости.
-
-Numba является опциональной зависимостью и подключается
-при необходимости.
 
 ### Использование библиотеки
 
@@ -983,7 +994,7 @@ groups = ops.aggregate(vectors, clusters.labels)
 не требуется.
 
 Подробное описание методов, параметров и возвращаемых значений
-представлено в [документации API](docs/api.md).
+представлено в [документации API](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/api.md).
 
 ### CLI — интерфейс командной строки
 
@@ -1160,7 +1171,7 @@ uv run --locked embedops run data/ag_news-e5.npy --operation mmr --query-row 0 -
 ### Jupyter Notebook
 
 Для интерактивной демонстрации возможностей библиотеки
-подготовлен [Jupyter Notebook](notebooks/demo.ipynb).
+подготовлен [Jupyter Notebook](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/notebooks/demo.ipynb).
 
 Ноутбук использует публичный Python API библиотеки
 и позволяет последовательно выполнять численные операции,
@@ -1195,6 +1206,7 @@ uv run --locked --extra notebook --extra numba python -m jupyterlab notebooks/de
 
 Для выполнения операций над сохранёнными эмбеддингами
 повторный запуск сервера модели не требуется.
+
 ## Получение эмбеддингов для собственных текстов
 
 Библиотека поддерживает получение эмбеддингов через HTTP API,
@@ -1214,14 +1226,14 @@ uv run --locked --extra notebook --extra numba python -m jupyterlab notebooks/de
 ```
 
 Пример входных данных представлен в файле
-[examples/texts.jsonl](examples/texts.jsonl).
+[examples/texts.jsonl](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/examples/texts.jsonl).
 
 ### Настройка подключения к модели
 
 Параметры подключения задаются через переменные окружения.
 
 Для локального запуска необходимо скопировать файл
-[.env.example](.env.example) в `.env` и указать настройки сервера.
+[.env.example](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/.env.example) в `.env` и указать настройки сервера.
 
 ```dotenv
 EMBEDDING_BASE_URL=http://127.0.0.1:8080/v1
@@ -1294,6 +1306,7 @@ uv run --locked --env-file .env embedops embed data/ag_news.jsonl data/ag_news-e
 
 Готовый корпус также доступен для скачивания
 в [релизе проекта](https://github.com/dessumt/Project2026fast-operations-on-embeddings/releases/tag/v0.1.0).
+
 ## Воспроизведение измерений
 
 Для автоматизации экспериментов предусмотрены сценарии,
@@ -1368,7 +1381,7 @@ uv run --locked --extra numba python bench/reproduce.py
 и используемого программного окружения.
 
 Подробные настройки экспериментов приведены
-в [методике проведения бенчмарков](docs/benchmarks.md).
+в [методике проведения бенчмарков](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/docs/benchmarks.md).
 
 ## Тестирование и качество кода
 
@@ -1386,8 +1399,8 @@ uv run --locked --extra numba python bench/reproduce.py
 | Покрытые исполняемые строки | 538 из 544 |
 | Покрытые ветви выполнения | 154 из 160 |
 
-[Сводный отчёт проверок](results/validation.json) ·
-[Подробный отчёт покрытия](results/coverage.json)
+[Сводный отчёт проверок](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/validation.json) ·
+[Подробный отчёт покрытия](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/coverage.json)
 
 ### Виды тестирования
 

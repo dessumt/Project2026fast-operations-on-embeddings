@@ -206,7 +206,7 @@ k-means, на котором определяется ближайший цен�
 почему результаты этих экспериментов нельзя напрямую
 переносить друг на друга.
 
-[Исходные результаты эксперимента](../results/blas-case.json)
+[Исходные результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/blas-case.json)
 
 ## 4. Масштабирование до миллиона векторов
 
@@ -442,7 +442,7 @@ NumPy на матрице размерности `10000 × 384`.
 соответствующих функций. Внутренние машинные инструкции
 BLAS и Numba инструментом `line_profiler` не анализируются.
 
-[Подробный отчёт профилирования](../results/profile.txt)
+[Подробный отчёт профилирования](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/profile.txt)
 
 ## 9. Исследование скрытого копирования массивов
 
@@ -564,7 +564,7 @@ Python, NumPy и Numba.
 относительно Python составила 6,65 × 10⁻⁸ для NumPy
 и 1,78 × 10⁻¹⁵ для Numba.
 
-[Результаты проверки](../results/real-sample.json)
+[Результаты проверки](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/real-sample.json)
 
 ### Проверка на корпусе AG News
 
@@ -607,7 +607,7 @@ SHA-256 исходных текстов с сохранёнными метада
 На исследованной выборке получены согласованные результаты
 всех трёх вычислительных реализаций.
 
-[Результаты сравнения бэкендов](../results/corpus-evaluation.json)
+[Результаты сравнения бэкендов](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/corpus-evaluation.json)
 
 ### Выполнение операций на полном корпусе
 
@@ -637,7 +637,7 @@ SHA-256 исходных текстов с сохранёнными метада
 Качество семантического поиска по размеченным запросам
 в рамках данного исследования отдельно не оценивалось.
 
-[Результаты проверки полного корпуса](../results/corpus-validation.json)
+[Результаты проверки полного корпуса](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/corpus-validation.json)
 
 ## 12. Итоговые выводы
 

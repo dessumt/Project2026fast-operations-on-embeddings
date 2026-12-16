@@ -187,7 +187,7 @@ k-means на Numba получены следующие значения.
 Небольшой размер матрицы позволяет включить в сравнение
 эталонную реализацию Python для всех операций.
 
-[Результаты эксперимента](../results/quick.json)
+[Результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/quick.json)
 
 ### Standard — сравнение на матрицах большей размерности
 
@@ -216,7 +216,7 @@ K-means исключён из данной серии из-за высокой �
 Сравнение всех трёх реализаций k-means проведено
 в эксперименте `quick`.
 
-[Результаты эксперимента](../results/standard.json)
+[Результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/standard.json)
 
 ### Scale — исследование масштабируемости
 
@@ -239,7 +239,7 @@ K-means исключён из данной серии из-за высокой �
 
 Всего проведено 12 сравнений.
 
-[Результаты эксперимента](../results/scale.json)
+[Результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/scale.json)
 
 ### Layout — влияние типа данных, памяти и параллелизма
 
@@ -258,7 +258,7 @@ K-means исключён из данной серии из-за высокой �
 
 Всего исследовано 24 комбинации параметров.
 
-[Результаты эксперимента](../results/layout.json)
+[Результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/layout.json)
 
 ### Blocks — влияние размера блока
 
@@ -278,7 +278,7 @@ K-means исключён из данной серии из-за высокой �
 
 Всего исследовано шесть комбинаций параметров.
 
-[Результаты эксперимента](../results/blocks.json)
+[Результаты эксперимента](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/blocks.json)
 
 ## Воспроизведение полного набора экспериментов
 
@@ -447,7 +447,7 @@ uv run --locked --extra numba python bench/profile_ops.py --output results/profi
 Внутренние операции BLAS и скомпилированный машинный код Numba
 построчно данным инструментом не анализируются.
 
-[Результаты профилирования](../results/profile.txt)
+[Результаты профилирования](https://github.com/dessumt/Project2026fast-operations-on-embeddings/blob/main/results/profile.txt)
 
 ## Исследование копирования массивов
 
